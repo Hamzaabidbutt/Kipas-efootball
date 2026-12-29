@@ -6,10 +6,10 @@ A lightweight responsive static website, built with the selected editorial desig
 
 - Editorial homepage, Android facts, modes, installation and update guidance, device compatibility, safety, troubleshooting and FAQs.
 - Separate `download/` page reached from the Download APK calls to action. There is no authorized APK present, so download availability is clearly indicated. No external redirects or copied software.
-- Searchable and category-filtered guide index and 20 original guide pages.
+- Searchable and category-filtered guide index and 20 expanded original guides, each with practical decision tables, examples, four FAQs, and its own real 768 × 401 WebP thumbnail.
 - About, editorial methodology, contact/feedback, privacy and terms pages.
 - Responsive layout, semantic landmarks, FAQ accordions, local-only safety checklist and feedback draft export.
-- 28 prebuilt static pages. All website navigation and image, CSS and JavaScript assets are local. No ads, analytics or third-party runtime requests.
+- 100 independent JSON-LD script blocks across 28 pages: appropriate WebPage, WebSite, Organization, BreadcrumbList, Article, FAQPage, CollectionPage, ItemList, AboutPage and ContactPage types. No bundled @graph or speculative product/review markup. All website navigation and image, CSS and JavaScript assets are local. No ads, analytics or third-party runtime requests.
 
 ## Run locally
 
@@ -24,6 +24,8 @@ Open http://localhost:8765/. After changing page content, rebuild and validate:
 ```sh
 python build.py
 python test_site.py
+python test_schemas.py
+python test_content.py
 node --check assets/site.js
 ```
 
@@ -31,6 +33,6 @@ For browser smoke tests, start the local server, install Playwright and Chromium
 
 ## Before public launch
 
-Set the owned production domain with `SITE_URL=https://your-domain.example python build.py` for canonical URLs, Open Graph URLs and sitemap. Configure an actual support inbox or form service if needed. The present feedback form saves a local draft and does not transmit data. Review privacy/terms for the final hosting configuration, complete browser testing and perform the full content/SEO review. Add an APK only once its redistribution rights and safety are established.
+Set the owned production domain with `SITE_URL=https://your-domain.example python build.py` for canonical URLs, Open Graph URLs, absolute structured-data URLs and sitemap. The unpublished draft uses relative JSON-LD references; do not set a competitor domain. Valid structured data does not guarantee rich results. Configure an actual support inbox or form service if needed. The present feedback form saves a local draft and does not transmit data. Review privacy/terms for the final hosting configuration, complete browser testing and perform the full content/SEO review. Add an APK only once its redistribution rights and safety are established.
 
 See [RESEARCH-QA.md](RESEARCH-QA.md) and [PHOTO-CREDITS.md](PHOTO-CREDITS.md).
