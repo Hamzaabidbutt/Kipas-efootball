@@ -53,6 +53,14 @@ with sync_playwright() as p:
  first.locator('summary').click()
  assert first.get_attribute('open') is not None
  mobile.goto('http://127.0.0.1:8765/download/',wait_until='networkidle')
+ cta=mobile.locator('#official-download')
+ rect=cta.bounding_box()
+ assert rect and rect['y']>=0 and rect['y']+rect['height']<=844, 'Download button below the fold'
+ small=b.new_page(viewport={'width':320,'height':568},device_scale_factor=1,is_mobile=True,has_touch=True)
+ small.goto('http://127.0.0.1:8765/download/',wait_until='networkidle')
+ small_rect=small.locator('#official-download').bounding_box()
+ assert small_rect and small_rect['y']>=0 and small_rect['y']+small_rect['height']<=568, 'CTA not visible on compact mobile viewport'
+ small.close()
  assert mobile.evaluate("document.documentElement.scrollWidth <= innerWidth")
  mobile.screenshot(path=OUT+'/Kipas-download-mobile.png',full_page=True)
  assert not errors,errors

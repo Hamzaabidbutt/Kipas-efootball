@@ -14,8 +14,8 @@ Support: methodology, about, local draft feedback, privacy and terms; no invente
 
 ## Verification
 
-- 28 static HTML pages; 1,461 internal link, anchor and asset references checked.
-- Exactly one approved external hyperlink in HTML, confined to the dedicated download page. It points to https://play.google.com/store/apps/details?id=jp.konami.pesam and has target="_blank" and rel="nofollow noopener noreferrer". No other external links or remotely loaded assets.
+- 28 static HTML pages; 1,460 internal link, anchor and asset references checked.
+- Exactly one approved external hyperlink in HTML, confined to the dedicated download page. It points to https://play.google.com/store/apps/details?id=jp.konami.pesam and has target="_blank" and rel="nofollow noopener noreferrer". No other external links or remotely loaded assets. The primary download CTA sits immediately beneath the page H1, above the details and checklist. The browser-test script includes viewport assertions at 390×844 and 320×568; live browser testing remains pending.
 - One H1, title, description and main landmark per page; duplicate IDs and missing alt text checked.
 - Seven real site photographs plus twenty distinct guide-specific 768 × 401 WebP thumbnails; visually inspected, optimized and credited.
 - Original 200 × 70 RGBA logo kept unchanged.

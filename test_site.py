@@ -34,6 +34,9 @@ for f in ROOT.rglob('index.html'):
   assert a.get('target')=='_blank'
   assert {'nofollow','noopener','noreferrer'}<=set(a.get('rel','').split())
   assert a.get('id')=='official-download'
+  source=f.read_text()
+  assert source.index('class="download-hero"') < source.index('id="official-download"') < source.index('class="download-card"') < source.index('id="file-details"')
+  assert source.index('<h1>') < source.index('id="official-download"')
  else:
   assert not p.external,f'{f}: external link/asset {p.external}'
 checked=0
