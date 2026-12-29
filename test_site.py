@@ -6,7 +6,7 @@ from collections import Counter
 ROOT=Path(__file__).resolve().parent
 class Page(HTMLParser):
  def __init__(self):
-  super().__init__();self.ids=[];self.refs=[];self.h1=0;self.images=0;self.title=0;self.desc=0;self.main=0
+  super().__init__();self.ids=[];self.refs=[];self.h1=0;self.images=0;self.title=0;self.desc=0;self.main=0;self.external=[]
  def handle_starttag(self,t,attrs):
   a=dict(attrs)
   if 'id' in a:self.ids.append(a['id'])
@@ -17,6 +17,9 @@ class Page(HTMLParser):
   if t=='img':
    self.images+=1
    assert a.get('alt'), 'missing alt'
+  if t in ('a','img','script','iframe','source','video','audio'):
+   for k in ['href','src']:
+    if k in a and (urlsplit(a[k]).scheme or urlsplit(a[k]).netloc): self.external.append(a[k])
   for k in ['href','src']:
    if k in a:self.refs.append(a[k])
 pages={}
@@ -24,6 +27,7 @@ for f in ROOT.rglob('index.html'):
  p=Page();p.feed(f.read_text());pages[f.resolve()]=p
  assert p.h1==p.title==p.desc==p.main==1, f'{f}: heading/metadata/landmark error'
  assert len(p.ids)==len(set(p.ids)),f'{f}: duplicate IDs'
+ assert not p.external,f'{f}: external link/asset {p.external}'
 checked=0
 for f,p in pages.items():
  for ref in p.refs:
@@ -35,4 +39,4 @@ for f,p in pages.items():
   if u.fragment and target in pages:assert u.fragment in pages[target].ids,f'{f}: missing fragment {ref}'
   checked+=1
 assert len(pages)==28
-print(f'PASS: {len(pages)} pages, {checked} internal links/assets/anchors, one H1/title/description/main per page, all image alt text and IDs.')
+print(f'PASS: {len(pages)} pages, {checked} internal links/assets/anchors, one H1/title/description/main per page, all image alt text and IDs; zero external clickable links/assets.')

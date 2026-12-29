@@ -1,26 +1,26 @@
-# Implementation research and QA
+# Editorial and implementation QA
 
-Reference inspection, 2026-12-29: home, separate download page, blog index (20 distinct guide topics), FAQ on homepage, About, How We Review, Contact, and footer legal navigation. The reference download page displays 71.63 MB and links an external host. Its claimed testing does not establish our own verification. We did not download or reproduce the APK or imitate the reference's reviewer identity. The site uses original copy, artwork and the approved Matchday Editorial design.
+The site is independent of the game publisher. Official game functionality, Android compatibility, and account-safety guidance are based on published KONAMI and Google Android documentation. Unofficial package claims remain unverified. No APK binary has been downloaded, scanned, installed, mirrored or certified.
 
 ## Coverage
-- Home: definition, community claims vs official game, feature and mode summaries, updates, source information, device compatibility, visual illustrations, safety, troubleshooting, alternatives, pros/trade-offs, FAQs, guides and site disclaimer.
-- Download: separate route, public source listing, listed file size with attribution, no verified version/hash, official Google Play link, safety checklist, download FAQs, account risks, related guides. No misleading countdown or automatic redirect.
-- Guides (20): definition, offline, Dream Team, install, account safety, comparison, controls, formations, troubleshooting, storage, player signing, update, controller, My League, low-end phones, dribbling, defense, events, young players, graphics/camera. Each guide has different practical advice, clear separation of official features from unofficial claims, descriptive metadata, source links and cross-links.
-- Support: original methodology, local feedback draft only, privacy and terms appropriate to the initial static code. No invented author, support mailbox, test phone, hash, update version or endorsement.
 
-## Primary sources opened
-- https://www.konami.com/efootball/en-us/ — official distribution and Android requirements.
-- https://www.konami.com/efootball/en-us/page/overview — mode and controls descriptions.
-- https://www.konami.com/efootball/en/page/dreamteam — player progression, game plan and modes.
-- https://play.google.com/store/apps/details?id=jp.konami.pesam — official Android listing.
-- https://www.konami.com/efootball/en/topic/news/6033 — publisher warning against copying, tampering and distribution of modified apps.
-- https://support.google.com/android/answer/9457058 — app download guidance.
-- https://support.google.com/android/answer/2812853 — Play Protect guidance.
-- https://kipasefootball.com/download/ — reference listing only; not independent evidence of binary safety.
+Home: Android details, definition, game modes, updates, device requirements, real match/technology photography, safety, troubleshooting, alternatives, FAQs and popular guides.
+
+Download: separate internal route; accurate unavailable-file status, device preparation checklist, internal links to setup and safety articles. No external download buttons or links.
+
+Guides: 20 distinct topics covering definition, offline, Dream Team, installation, account safety, comparison, controls, formations, troubleshooting, storage, player signing, updates, controllers, My League, low-end phones, dribbling, defending, events, young players and graphics settings.
+
+Support: methodology, about, local draft feedback, privacy and terms; no invented author, customer testimonials or test results.
 
 ## Verification
-- Static test: 28 pages and 1,131 internal links/assets/anchors; one H1/title/description/main per page; duplicate ID and missing alt checks passed.
+
+- 28 static HTML pages; 1,133 internal link, anchor and asset references checked.
+- Zero external hyperlinks or remotely loaded assets in HTML. All navigation stays within the website.
+- One H1, title, description and main landmark per page; duplicate IDs and missing alt text checked.
+- Seven real licensed photographs, optimized into local WebP files; updated contextual image alt text and captions.
+- Original 200 × 70 RGBA logo kept unchanged.
 - JavaScript syntax check passed.
-- Original WebP artwork optimized; logo file is 200 × 70 RGBA PNG.
-- Browser visual and interaction test is included, but execution was blocked in the build environment (missing Chromium and blocked browser installation). Do not claim it passed.
-- Site-specific production domain, real contact delivery, actual APK permission/provenance/safety, external deployment and full Google SERP/AIO first-ten-site/semantic scorecard review are not established. Treat the repository as implementation-ready draft, not a published or independently tested APK or SEO certification.
+- Browser interaction/visual testing was blocked by the unavailable Chromium binary. The browser test is included in the repository.
+- No public deployment, confirmed production domain, supported APK, complete Google SERP/AIO research, or full editorial scorecard validation has been established. The content is an implementation draft.
+
+For photo sources and license details see PHOTO-CREDITS.md. Primary factual sources: KONAMI official eFootball site, official game overview, official Dream Team documentation, Google Play official publisher listing, Android Help and Google Play Protect. Source names are shown as text on site rather than outbound links.

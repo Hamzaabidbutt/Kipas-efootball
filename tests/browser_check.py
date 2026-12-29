@@ -17,8 +17,8 @@ with sync_playwright() as p:
  desktop.locator('.hero-copy a.button').first.click()
  assert desktop.url.endswith('/download/')
  assert desktop.locator('h1').inner_text()=='Download Kipas eFootball APK'
- assert desktop.get_by_role('link',name='Get official eFootball').get_attribute('href')=='https://play.google.com/store/apps/details?id=jp.konami.pesam'
- assert desktop.get_by_role('link',name='View third-party listing').get_attribute('href')=='https://kipasefootball.com/download/'
+ assert desktop.get_by_role('button',name='Download APK — unavailable').is_disabled()
+ assert desktop.locator('a[href^="https://"],a[href^="http://"],a[href^="//"]').count()==0
  desktop.locator('#check-1').check()
  assert '1 of 4' in desktop.locator('#check-status').inner_text()
  desktop.screenshot(path=OUT+'/Kipas-download-desktop.png',full_page=True)
