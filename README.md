@@ -5,11 +5,11 @@ A lightweight responsive static website, built with the selected editorial desig
 ## What is included
 
 - Editorial homepage, Android facts, modes, installation and update guidance, device compatibility, safety, troubleshooting and FAQs.
-- Separate `download/` page reached from the Download APK calls to action. There is no authorized APK present, so download availability is clearly indicated. No external redirects or copied software.
+- Separate `download/` page reached from the Download APK calls to action. The single Download APK button on that page opens the official KONAMI eFootball Google Play listing in a new tab with `rel="nofollow noopener noreferrer"`. No APK binary is copied or hosted.
 - Searchable and category-filtered guide index and 20 expanded original guides, each with practical decision tables, examples, four FAQs, and its own real 768 × 401 WebP thumbnail.
 - About, editorial methodology, contact/feedback, privacy and terms pages.
 - Responsive layout, semantic landmarks, FAQ accordions, local-only safety checklist and feedback draft export.
-- 100 independent JSON-LD script blocks across 28 pages: appropriate WebPage, WebSite, Organization, BreadcrumbList, Article, FAQPage, CollectionPage, ItemList, AboutPage and ContactPage types. No bundled @graph or speculative product/review markup. All website navigation and image, CSS and JavaScript assets are local. No ads, analytics or third-party runtime requests.
+- 100 independent JSON-LD script blocks across 28 pages: appropriate WebPage, WebSite, Organization, BreadcrumbList, Article, FAQPage, CollectionPage, ItemList, AboutPage and ContactPage types. No bundled @graph or speculative product/review markup. All website navigation and image, CSS and JavaScript assets are local except the one approved Google Play installation link. No ads, analytics or third-party runtime requests.
 
 ## Run locally
 

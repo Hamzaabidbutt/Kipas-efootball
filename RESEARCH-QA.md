@@ -6,7 +6,7 @@ The site is independent of the game publisher. Official game functionality, Andr
 
 Home: Android details, definition, game modes, updates, device requirements, real match/technology photography, safety, troubleshooting, alternatives, FAQs and popular guides.
 
-Download: separate internal route; accurate unavailable-file status, device preparation checklist, internal links to setup and safety articles. No external download buttons or links.
+Download: separate internal route; one approved official KONAMI Google Play installation button using a new tab, nofollow, noopener and noreferrer, accurate free-storage guidance, internal setup and safety links. No APK binary is hosted.
 
 Guides: 20 expanded, topic-specific articles covering definition, offline, Dream Team, installation, account safety, comparison, controls, formations, troubleshooting, storage, player signing, updates, controllers, My League, low-end phones, dribbling, defending, events, young players and graphics settings. Each contains five added detail sections, a practical comparison or decision table, a worked scenario, four FAQs, visible editorial attribution, a table of contents, and contextual links to related guides. The homepage also includes an official-versus-community comparison, mode selector, and storage/update decision guidance.
 
@@ -15,14 +15,14 @@ Support: methodology, about, local draft feedback, privacy and terms; no invente
 ## Verification
 
 - 28 static HTML pages; 1,461 internal link, anchor and asset references checked.
-- Zero external hyperlinks or remotely loaded assets in HTML. All navigation stays within the website.
+- Exactly one approved external hyperlink in HTML, confined to the dedicated download page. It points to https://play.google.com/store/apps/details?id=jp.konami.pesam and has target="_blank" and rel="nofollow noopener noreferrer". No other external links or remotely loaded assets.
 - One H1, title, description and main landmark per page; duplicate IDs and missing alt text checked.
 - Seven real site photographs plus twenty distinct guide-specific 768 × 401 WebP thumbnails; visually inspected, optimized and credited.
 - Original 200 × 70 RGBA logo kept unchanged.
 - JavaScript syntax check passed.
 - 100 separate top-level JSON-LD blocks validated across 28 pages, with separate scripts for each schema. Visible FAQs and breadcrumbs checked against their markup, Article headlines and image URLs checked, and production absolute URL generation tested on a temporary dummy origin then reverted. No fake ratings, offers, Product or SoftwareApplication schema, and no FAQ rich-result promise.
 - Browser interaction/visual testing was blocked by the unavailable Chromium binary. The browser test is included in the repository.
-- No public deployment, confirmed production domain, supported APK, complete Google SERP/AIO research, or full editorial scorecard validation has been established. The content is an implementation draft.
+- No public deployment, confirmed production domain, separately hosted APK, complete Google SERP/AIO research, or full editorial scorecard validation has been established. The content is an implementation draft.
 
 For photo sources and license details see PHOTO-CREDITS.md. Primary factual sources: KONAMI official eFootball site, official game overview, official Dream Team documentation, Google Play official publisher listing, Android Help and Google Play Protect. Source names are shown as text on site rather than outbound links.
 
