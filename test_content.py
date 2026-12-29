@@ -4,11 +4,10 @@ from pathlib import Path
 from html.parser import HTMLParser
 from guide_data import GUIDES
 from guide_expansions import EXPANSIONS
-from guide_photos import GUIDE_PHOTOS
 from schemas import VisiblePage
 import hashlib,re,struct
 root=Path(__file__).resolve().parent
-assert set(EXPANSIONS)==set(GUIDE_PHOTOS)=={g[0] for g in GUIDES}
+assert set(EXPANSIONS)=={g[0] for g in GUIDES}
 def webp_size(p):
     b=p.read_bytes()
     assert b[:4]==b'RIFF' and b[8:12]==b'WEBP'
@@ -29,20 +28,21 @@ for g in GUIDES:
     assert all(len(q)>5 and len(a)>10 for q,a in d['faqs'])
     assert len({q for q,a in d['faqs']})==len(d['faqs'])
     assert all(len(v.split())>=20 for h,v in d['sections'])
-    img=root/'assets/images'/('guides/'+slug+'.webp')
-    assert webp_size(img)==(768,401),(slug,webp_size(img))
+    img=root/'assets/images'/(art+'.webp')
+    assert webp_size(img)==(512,512),(slug,webp_size(img))
     sigs.add(hashlib.sha256(img.read_bytes()).hexdigest())
     html=(root/'blog'/slug/'index.html').read_text()
-    assert 'assets/images/guides/'+slug+'.webp' in html
+    assert 'assets/images/'+art+'.webp' in html
     assert 'title="'+title.replace('&','&amp;').replace('"','&quot;')+'"' in html
     parser=VisiblePage();parser.feed(html)
     assert parser.faq==d['faqs'],slug
-    # Ensure the TOC, quick answer, featured photo, and visible intro appear in reader order.
+    # Ensure the TOC, quick answer, featured illustration, and visible intro appear in reader order.
     order=[html.index('<h1>'),html.index('class="guide-intro"'),html.index('class="quick-answer"'),html.index('<figure>'),html.index('class="article-toc"')]
     assert order==sorted(order)
     assert html.count('class="practice-example')==0 or 'practice-example' in html
     assert 'Kipas eFootball Editorial' in html and '<time datetime="2026-12-29">' in html
     n=len(re.findall(r"\b[\w’'-]+\b", " ".join([desc,answer]+[v for h,v in base_sections]+[str(x) for x in d['sections']]+[str(x) for x in d['table']]+[str(x) for x in d['faqs']]+list(d['example']))))
     words.append(n);questions+=len(d['faqs']);sections+=len(d['sections']);tables+=1
-assert len(sigs)==20
-print(f'PASS: 20 expanded guides, {sections} added detail sections, {tables} tables/examples, {questions} FAQs, distinct 768 × 401 WebP photographs. Guide word range {min(words)}–{max(words)}, including examples, tables and FAQs.')
+assert len(sigs)==len({g[3] for g in GUIDES})
+assert not (root/"assets/images/guides").exists()
+print(f'PASS: 20 expanded guides, {sections} added detail sections, {tables} tables/examples, {questions} FAQs, restored original 512 × 512 guide illustrations. Guide word range {min(words)}–{max(words)}, including examples, tables and FAQs.')
